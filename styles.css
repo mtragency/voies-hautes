@@ -234,7 +234,8 @@ h1,h2,h3,h4,p,blockquote{margin:0;}
   max-width:min(560px, 80vw);
   width:100%;
   height:auto;
-  margin-bottom:20px;
+  margin-bottom:6px;
+  transform:translateY(14px);
 }
 .hero__headline{
   font-family:var(--font-display);
@@ -444,7 +445,7 @@ h1,h2,h3,h4,p,blockquote{margin:0;}
   flex-direction:column;
   justify-content:flex-end;
   min-height:460px;
-  background:var(--ink);
+  background:#33100F;
 }
 .service-card__media{position:absolute;inset:0;z-index:0;}
 .service-card__media img{
@@ -454,14 +455,17 @@ h1,h2,h3,h4,p,blockquote{margin:0;}
   transform:scale(1.04);
   transition:transform .8s var(--ease);
 }
-.service-card:hover .service-card__media img{transform:scale(1.1);}
+.service-card:hover .service-card__media img,
+.service-card:active .service-card__media img{transform:scale(1.1);}
 .service-card__overlay{
   position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg, rgba(38,1,1,.35) 0%, rgba(38,1,1,.75) 55%, rgba(38,1,1,.97) 100%);
+  background:linear-gradient(180deg, rgba(51,16,15,.35) 0%, rgba(51,16,15,.78) 55%, rgba(51,16,15,.97) 100%);
   opacity:var(--overlay-strength, 0.55);
-  transition:opacity .2s linear;
+  transition:opacity .3s var(--ease);
 }
-.service-card:hover .service-card__overlay{opacity:.94 !important;}
+.service-card:hover .service-card__overlay,
+.service-card:active .service-card__overlay,
+.service-card:focus-within .service-card__overlay{opacity:.95 !important;}
 .service-card__body{position:relative;z-index:2;padding:36px 32px;}
 .service-card__body h3{
   font-family:var(--font-display);
@@ -488,6 +492,7 @@ h1,h2,h3,h4,p,blockquote{margin:0;}
 .service-card__body .link-arrow:hover{border-color:var(--paper);}
 
 /* ========== ABOUT ========== */
+/* ========== ABOUT ========== */
 .about{padding:0 0 140px;}
 .about-hero{
   position:relative;
@@ -511,7 +516,12 @@ h1,h2,h3,h4,p,blockquote{margin:0;}
   position:absolute;inset:0;
   background:linear-gradient(90deg, var(--paper) 0%, rgba(255,252,243,.85) 32%, rgba(255,252,243,.25) 58%, rgba(255,252,243,0) 78%);
 }
-.about-hero .wrap{position:relative;z-index:2;}
+.about-hero .wrap{
+  position:relative;
+  z-index:2;
+  width:100%;
+  text-align:left;
+}
 .about-hero__eyebrow{
   font-family:var(--font-body);
   font-size:11px;
@@ -572,7 +582,8 @@ h1,h2,h3,h4,p,blockquote{margin:0;}
 .about__signature{
   font-family:var(--font-display);
   font-style:italic;
-  font-size:13px;
+  font-size:12px;
+  line-height:1.55;
   letter-spacing:.03em;
   color:var(--ink-soft);
   margin-bottom:32px;
@@ -580,13 +591,13 @@ h1,h2,h3,h4,p,blockquote{margin:0;}
 
 .about__highlight{
   font-family:var(--font-display);
-  font-size:22px;
+  font-size:21px;
   font-style:italic;
-  line-height:1.5;
-  color:var(--rust);
-  border-top:1px solid var(--line);
-  padding-top:32px;
-  margin-bottom:48px;
+  line-height:1.55;
+  color:#33100F;
+  border-left:3px solid #33100F;
+  padding-left:20px;
+  margin-bottom:44px;
 }
 
 .social-links{display:flex;gap:20px;}
@@ -706,7 +717,7 @@ h1,h2,h3,h4,p,blockquote{margin:0;}
 .footer__title{
   font-family:var(--font-accent);
   font-weight:400;
-  font-size:clamp(24px,4vw,44px);
+  font-size:clamp(20px,2.8vw,32px);
   letter-spacing:0;
   margin-bottom:32px;
 }
@@ -845,59 +856,4 @@ body.intro-active{overflow:hidden;}
 /* ========== MAGNETIC BUTTONS ========== */
 .btn{will-change:transform;}
 
-
-/* ========== SERVICES : FOND NOIR AU SURVOL ========== */
-@media (hover: hover) and (pointer: fine) {
-  .service-card:hover .service-card__overlay {
-    background: rgba(0, 0, 0, 0.88) !important;
-    opacity: 1 !important;
-    transition: background .3s ease, opacity .3s ease;
-  }
-}
-
-.eyebrow { display: none; }
-/* ========== AJUSTEMENTS FINAUX VOIES HAUTES ========== */
-
-/* 1. Rapprocher le logo Hero du texte */
-.hero__logo {
-  margin-bottom: 10px !important;
-  transform: translateY(12px);
-}
-
-/* 2. Couleur #33100F sur les cartes d'offres (desktop + mobile au toucher) */
-.service-card {
-  background: #33100F !important;
-}
-.service-card__overlay {
-  background: linear-gradient(180deg, rgba(51, 16, 15, .35) 0%, rgba(51, 16, 15, .78) 55%, rgba(51, 16, 15, .97) 100%) !important;
-}
-.service-card:hover .service-card__overlay,
-.service-card:active .service-card__overlay,
-.service-card:focus-within .service-card__overlay {
-  opacity: .95 !important;
-}
-
-/* 3. Aligner à gauche l'en-tête de la section À propos ("à propos", "Meriem Tiar", sous-titre) */
-.about-hero .wrap,
-.about-hero__eyebrow,
-.about-hero__name,
-.about-hero__tagline {
-  text-align: left !important;
-  margin-left: 0 !important;
-}
-
-/* 4. Citation en #33100F et phrase finale plus petite dans À propos */
-.about__highlight {
-  color: #33100F !important;
-  border-left: 3px solid #33100F;
-  padding-left: 20px;
-}
-.about__signature {
-  font-size: 12px !important;
-  line-height: 1.55 !important;
-}
-
-/* 5. Réduire la taille du titre en pied de page ("aligner humain et stratégie") */
-.footer__title {
-  font-size: clamp(20px, 2.8vw, 32px) !important;
-}
+.eyebrow{display:none;}
