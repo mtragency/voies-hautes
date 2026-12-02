@@ -854,3 +854,5 @@ body.intro-active{overflow:hidden;}
     transition: background .3s ease, opacity .3s ease;
   }
 }
+
+.eyebrow { display: none; }
