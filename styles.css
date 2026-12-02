@@ -856,3 +856,48 @@ body.intro-active{overflow:hidden;}
 }
 
 .eyebrow { display: none; }
+/* ========== AJUSTEMENTS FINAUX VOIES HAUTES ========== */
+
+/* 1. Rapprocher le logo Hero du texte */
+.hero__logo {
+  margin-bottom: 10px !important;
+  transform: translateY(12px);
+}
+
+/* 2. Couleur #33100F sur les cartes d'offres (desktop + mobile au toucher) */
+.service-card {
+  background: #33100F !important;
+}
+.service-card__overlay {
+  background: linear-gradient(180deg, rgba(51, 16, 15, .35) 0%, rgba(51, 16, 15, .78) 55%, rgba(51, 16, 15, .97) 100%) !important;
+}
+.service-card:hover .service-card__overlay,
+.service-card:active .service-card__overlay,
+.service-card:focus-within .service-card__overlay {
+  opacity: .95 !important;
+}
+
+/* 3. Aligner à gauche l'en-tête de la section À propos ("à propos", "Meriem Tiar", sous-titre) */
+.about-hero .wrap,
+.about-hero__eyebrow,
+.about-hero__name,
+.about-hero__tagline {
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+
+/* 4. Citation en #33100F et phrase finale plus petite dans À propos */
+.about__highlight {
+  color: #33100F !important;
+  border-left: 3px solid #33100F;
+  padding-left: 20px;
+}
+.about__signature {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+
+/* 5. Réduire la taille du titre en pied de page ("aligner humain et stratégie") */
+.footer__title {
+  font-size: clamp(20px, 2.8vw, 32px) !important;
+}
